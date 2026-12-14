@@ -49,7 +49,7 @@ This skill is a production-hardened workflow for Muse's built-in video generatio
 ### How it differs from `muse-video-skill`
 
 [LuoJiangYong/muse-video-skill](https://github.com/LuoJiangYong/muse-video-skill) (MIT) is an excellent **pre-production engine** (script / storyboard / art direction → compiled downstream model calls); its engineering ideas (thin center + on-demand loading + deterministic scripts) are this skill's architectural blueprint.
-This skill is positioned differently: **a hands-on closed loop for built-in video** — write the prompt, generate, stitch, verify, all in one place, no downstream tools required.
+This skill is positioned differently: **a hands-on workflow for built-in video** — write the prompt, use a compatible generation tool supplied by the host environment when available, stitch, and verify. Video generation is not bundled with this repository; without the host tool, the prompt-writing and manual review workflows remain usable.
 
 ### Layout
 
@@ -110,7 +110,7 @@ git clone https://github.com/yc337799/muse-video-prompt-skill.git
 
 ### 安全说明
 
-本 skill 带有辅助脚本 `bin/extract_frames.py`，以及 `tests/test_extract_frames.py` 中的 7 项单元测试。脚本只调用本地 `ffprobe`（读取视频时长）和 `ffmpeg`（抽帧存 PNG），不联网、不下载、不读取凭据；除指定的 PNG 帧文件外不写其他输出。如果你的 agent 在安装或运行它之前问你要确认，那是它对第三方代码的常规安全检查，可以放心同意。不想跑脚本也没关系：六段式模板和 `references/` 里的手工抽帧检查完全不需要脚本。
+本 skill 带有辅助脚本 `bin/extract_frames.py`，以及 `tests/test_extract_frames.py` 中的 7 项单元测试。脚本调用本地 `ffprobe` 读取视频时长，并调用 `ffmpeg` 抽帧为 PNG；不会发起网络请求、下载文件或读取凭据。运行前请先检查脚本内容、输入文件和输出路径，只在信任代码来源并理解其操作范围时才批准执行。不想运行脚本也没关系：六段式模板和 `references/` 里的手工抽帧检查不需要脚本。
 
 ## License
 
