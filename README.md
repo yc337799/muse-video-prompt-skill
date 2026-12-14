@@ -14,10 +14,18 @@
 ## Install
 
 ```bash
-git clone https://github.com/masonmosen/muse-video-prompt-skill.git
-# Drop into your agent's skills directory, e.g.:
+git clone https://github.com/yc337799/muse-video-prompt-skill.git
+# Drop the repository directory into your agent's skills directory, e.g.:
 #   Claude Code → ~/.claude/skills/muse-video-prompt-skill/
 ```
+
+### Local prerequisites
+
+- Python 3 (only needed for the optional frame-extraction helper and its tests).
+- FFmpeg and FFprobe available on `PATH` (needed by `bin/extract_frames.py` and the stitching workflow).
+- Run the helper tests from the repository root with `python3 -m unittest discover -s tests -v`.
+- Video generation itself requires a compatible `media.generate_video` tool supplied by the host environment. This repository does not install that tool, grant access, or define its live parameter schema. Check the actual tool and schema before calling it; if unavailable, use the prompt-writing workflow only and report that generation cannot be run here.
+- `cinematic-shot-design` and `ai-director-video-review` are optional external Skills; they are not bundled or installed by cloning this repository. If absent, use the prompt template and manual review checklist in this repository.
 
 [English](#english) | [简体中文](#简体中文-1)
 
@@ -91,7 +99,7 @@ git clone https://github.com/masonmosen/muse-video-prompt-skill.git
 ### 和 `muse-video-skill` 的区别
 
 [LuoJiangYong/muse-video-skill](https://github.com/LuoJiangYong/muse-video-skill)（MIT）是优秀的**前期策划引擎**（剧本/分镜/美术 → 编译成下游模型指令），它的工程化思想（thin center + 按需加载 + 确定性脚本）是本 skill 的架构蓝本。
-本 skill 定位不同：**内置视频的实战闭环**——写完提示词直接生成、拼接、验证，全流程在一套里跑完，不依赖下游工具。
+本 skill 定位不同：**内置视频的提示词与制作工作流**——写提示词、在宿主环境提供兼容生成工具时生成、拼接、验证。生成工具并不由本仓库提供；缺失时仍可使用提示词模板和手动工作流。
 
 ### 适用与不适用
 
@@ -100,7 +108,7 @@ git clone https://github.com/masonmosen/muse-video-prompt-skill.git
 
 ### 安全说明
 
-本 skill 带有一个 70 行的辅助脚本 `bin/extract_frames.py`，以及 `tests/test_extract_frames.py` 中的 7 项单元测试。脚本只调用本地 `ffprobe`（读取视频时长）和 `ffmpeg`（抽帧存 PNG），不联网、不下载、不读取凭据；除指定的 PNG 帧文件外不写其他输出。如果你的 agent 在安装或运行它之前问你要确认，那是它对第三方代码的常规安全检查，可以放心同意。不想跑脚本也没关系：六段式模板和 `references/` 里的手工抽帧检查完全不需要脚本。
+本 skill 带有辅助脚本 `bin/extract_frames.py`，以及 `tests/test_extract_frames.py` 中的 7 项单元测试。脚本只调用本地 `ffprobe`（读取视频时长）和 `ffmpeg`（抽帧存 PNG），不联网、不下载、不读取凭据；除指定的 PNG 帧文件外不写其他输出。如果你的 agent 在安装或运行它之前问你要确认，那是它对第三方代码的常规安全检查，可以放心同意。不想跑脚本也没关系：六段式模板和 `references/` 里的手工抽帧检查完全不需要脚本。
 
 ## License
 
