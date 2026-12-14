@@ -16,7 +16,7 @@ printf "file 'seg1.mp4'\nfile 'seg2.mp4'\nfile 'seg3.mp4'\n" > concat-list.txt
 ffmpeg -y -loglevel error -f concat -safe 0 -i concat-list.txt -c copy <成片名>-full.mp4
 ffprobe -v error -show_entries stream=duration -of default=noprint_wrappers=1 <成片名>-full.mp4
 ```
-- 同编码同尺寸时 `-c copy` 无损快拼；有一段尺寸不同则先统一转码再拼。
+- 编码参数兼容时 `-c copy` 可直接拼接且不重新编码；若编码参数或尺寸不兼容，先统一转码再拼。`-n` 和前置文件检查用于避免覆盖已有输出。
 
 ## 验证
 - 每段 `bin/extract_frames.py <段文件> 3` 抽 3 帧看：人物/服装/场景是否吃进提示词。
