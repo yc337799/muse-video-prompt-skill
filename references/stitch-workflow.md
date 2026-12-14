@@ -20,6 +20,7 @@ fi
 printf "file 'seg1.mp4'\\nfile 'seg2.mp4'\\nfile 'seg3.mp4'\\n" > concat-list.txt
 ffmpeg -n -loglevel error -f concat -safe 0 -i concat-list.txt -c copy "$output"
 ffprobe -v error -show_entries stream=duration -of default=noprint_wrappers=1 "$output"
+```
 - 编码参数兼容时 `-c copy` 可直接拼接且不重新编码；若编码参数或尺寸不兼容，先统一转码再拼。`-n` 和前置文件检查用于避免覆盖已有输出。
 
 ## 验证
