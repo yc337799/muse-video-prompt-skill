@@ -5,8 +5,9 @@
 - 每段提示词段首声明接续关系（见 prompt-template.md 多段模板）。
 
 ## 生成
-- 第 1 段正常生成，记下返回的 `snapshot_id`。
-- 第 N+1 段传入 `resume_from_snapshot_id = 第 N 段的 snapshot_id`，不重传参考图。
+- 调用前先检查宿主环境当前提供的 `media.generate_video` 工具及其实际参数 Schema；本仓库不定义或提供该工具。
+- 只有当当前 Schema 明确声明支持返回 `snapshot_id`，且后续调用明确接受 `resume_from_snapshot_id` 时，才记录并传递该字段：第 1 段生成后记录返回值，第 N+1 段按 Schema 传入第 N 段的 snapshot ID。
+- 如果工具缺失、字段未声明或 Schema 无法确认，不要猜测参数、伪造 snapshot ID 或声称已接续；改用独立分段提示词，并在结果中说明无法使用 snapshot 接续。
 - 确认每段尺寸一致（ffprobe 查 width/height），不一致不拼。
 
 ## 拼接
