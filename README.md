@@ -31,7 +31,7 @@ git clone https://github.com/yc337799/muse-video-prompt-skill.git
 
 ## Security note
 
-This skill ships a helper script, `bin/extract_frames.py` (70 lines), plus seven unit tests in `tests/test_extract_frames.py`. It only calls your local `ffprobe` (to read the video duration) and `ffmpeg` (to extract frames as PNGs). It makes no network requests, downloads nothing, reads no credentials, and writes nothing except the PNG frames you ask for. If your agent asks for confirmation before installing or running it, that is its normal safety check for third-party code — you can safely approve. Prefer not to run scripts? The skill works fine without it: the six-part prompt template and the manual frame checks in `references/` need no scripts at all.
+This skill ships a helper script, `bin/extract_frames.py`, plus seven unit tests in `tests/test_extract_frames.py`. The script invokes local `ffprobe` to read video duration and `ffmpeg` to extract PNG frames. It does not make network requests, download files, or read credentials; it writes the requested frame files. Review the script and its commands before running it, and approve execution only if you trust the source and understand the requested input and output paths. The skill also works without the helper: the six-part prompt template and manual frame checks in `references/` require no scripts.
 
 ---
 
