@@ -29,7 +29,7 @@ This skill ships a helper script, `bin/extract_frames.py` (70 lines), plus seven
 
 ## English
 
-The hardest part of AI short video isn't hitting "generate" — it's **writing prompts that land, stitching long videos coherently, and keeping characters consistent**.
+The hardest part of AI short video isn't hitting "generate" — it's **writing prompts that land, stitching long videos coherently, and managing character continuity**.
 This skill is a production-hardened workflow for Muse's built-in video generation:
 
 - **Six-part prompt template**: duration & aspect / character / setting / timed beats / camera language / audio / dialogue / restrictions — plus POV lifestyle, talking-head, and multi-segment variants
@@ -79,7 +79,7 @@ git clone https://github.com/masonmosen/muse-video-prompt-skill.git
 
 ## 简体中文
 
-做 AI 短视频最难的不是点"生成"，而是**提示词写得准、长片拼得连贯、人物不崩**。
+做 AI 短视频最难的不是点"生成"，而是**提示词写得准、长片拼得连贯、人物一致性管理**。
 这个 skill 是一套为 Muse 内置视频打磨的实战工作流：
 
 - **六段式提示词模板**：时长画幅 / 人物 / 场景 / 节拍时间轴 / 镜头语言 / 声音 / 对白 / 限制清单，另有 POV 生活流、口播、多段长片三个变体
