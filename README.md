@@ -100,7 +100,7 @@ git clone https://github.com/masonmosen/muse-video-prompt-skill.git
 
 ### 安全说明
 
-本 skill 只带一个 30 行的小脚本 `bin/extract_frames.py`：只调本地 `ffprobe`（读视频时长）和 `ffmpeg`（抽帧存 PNG）。不联网、不下载、不读任何账号密码，除了你指定的 PNG 不写任何文件。如果你的 agent 在安装或运行它之前问你要确认，那是它对第三方代码的常规安全检查，可以放心同意。不想跑脚本也没关系：六段式模板和 `references/` 里的手工抽帧检查完全不需要脚本。
+本 skill 带有一个 70 行的辅助脚本 `bin/extract_frames.py`，以及 `tests/test_extract_frames.py` 中的 7 项单元测试。脚本只调用本地 `ffprobe`（读取视频时长）和 `ffmpeg`（抽帧存 PNG），不联网、不下载、不读取凭据；除指定的 PNG 帧文件外不写其他输出。如果你的 agent 在安装或运行它之前问你要确认，那是它对第三方代码的常规安全检查，可以放心同意。不想跑脚本也没关系：六段式模板和 `references/` 里的手工抽帧检查完全不需要脚本。
 
 ## License
 
