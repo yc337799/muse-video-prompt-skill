@@ -6,7 +6,7 @@
 
 ## Demo
 
-> **Text-only demo for now.** Muse built-in video generation is currently blocked upstream by region (403 `video_not_available`, still blocked as of 2026-12-01). No new demo clip can be generated until it is unblocked, so this section quotes the case library instead of showing a clip.
+> **Text-only demo for now.** At the last documented check (2026-12-01), Muse built-in video generation was blocked upstream by region (403 `video_not_available`). This status may have changed; the demo section therefore uses documented case studies rather than claiming current availability.
 >
 > - **Hangzhou National Day trip, 30.04s, 9:16** — full-chain case: prompt → multi-segment stitching → frame verification (see `references/cases/`).
 > - **Mahjong, 30s** — negative case, kept as a limit: snapshot does not lock faces; the three segments used different people.
@@ -23,7 +23,7 @@ git clone https://github.com/masonmosen/muse-video-prompt-skill.git
 
 ## Security note
 
-This skill ships one small helper script, `bin/extract_frames.py` (30 lines). It only calls your local `ffprobe` (to read the video duration) and `ffmpeg` (to extract frames as PNGs). It makes no network requests, downloads nothing, reads no credentials, and writes nothing except the PNG frames you ask for. If your agent asks for confirmation before installing or running it, that is its normal safety check for third-party code — you can safely approve. Prefer not to run scripts? The skill works fine without it: the six-part prompt template and the manual frame checks in `references/` need no scripts at all.
+This skill ships a helper script, `bin/extract_frames.py` (70 lines), plus seven unit tests in `tests/test_extract_frames.py`. It only calls your local `ffprobe` (to read the video duration) and `ffmpeg` (to extract frames as PNGs). It makes no network requests, downloads nothing, reads no credentials, and writes nothing except the PNG frames you ask for. If your agent asks for confirmation before installing or running it, that is its normal safety check for third-party code — you can safely approve. Prefer not to run scripts? The skill works fine without it: the six-part prompt template and the manual frame checks in `references/` need no scripts at all.
 
 ---
 
@@ -33,7 +33,7 @@ The hardest part of AI short video isn't hitting "generate" — it's **writing p
 This skill is a production-hardened workflow for Muse's built-in video generation:
 
 - **Six-part prompt template**: duration & aspect / character / setting / timed beats / camera language / audio / dialogue / restrictions — plus POV lifestyle, talking-head, and multi-segment variants
-- **Multi-segment stitching**: ~10s per clip is a hard limit? Split by beats, chain with snapshot IDs for continuity, stitch losslessly with ffmpeg into 30s+
+- **Multi-segment stitching**: clips are split by beats and may be chained with snapshot IDs to improve context continuity (not identity or face consistency); compatible segments can be concatenated with FFmpeg stream copy without re-encoding
 - **Frame-extraction verification**: auto-extract frames after every generation; what matched the prompt and what drifted, in writing
 - **Honesty-first**: face-lock is weak on built-in video, reference likeness isn't guaranteed — limits stated upfront, never oversold
 - **Growing case library**: every experiment becomes a case card (prompt points / result / drift / lesson)
@@ -83,7 +83,7 @@ git clone https://github.com/masonmosen/muse-video-prompt-skill.git
 这个 skill 是一套为 Muse 内置视频打磨的实战工作流：
 
 - **六段式提示词模板**：时长画幅 / 人物 / 场景 / 节拍时间轴 / 镜头语言 / 声音 / 对白 / 限制清单，另有 POV 生活流、口播、多段长片三个变体
-- **多段拼接**：单条 10 秒是硬上限？按节拍拆段，用 snapshot 接续保连贯，ffmpeg 无损拼成 30 秒+
+- **多段拼接**：按节拍拆段，用 snapshot 接续以提高上下文连续性的概率（不保证人物身份、脸部或服装一致）；编码参数兼容时用 FFmpeg stream copy 拼接，避免重新编码
 - **抽帧验证**：每段自动抽帧自查，哪些吃进提示词、哪些偏了，白纸黑字写清楚
 - **诚实线**：内置视频锁脸弱、参考图不一定像——动手前先说边界，不拿话术包装
 - **案例库**：每个实验沉淀一张案例卡（提示词要点 / 结果 / 偏差 / 教训），随用随长
