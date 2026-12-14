@@ -66,14 +66,16 @@ muse-video-prompt-skill/
 │   ├── dialogue.md           # Dialogue conventions (Taiwan-accented Mandarin default)
 │   ├── stitch-workflow.md    # Segment → stitch → verify
 │   └── cases/                # Case library (INDEX + dated case cards)
-└── bin/
-    └── extract_frames.py     # Frame-extraction self-check script
+├── bin/
+│   └── extract_frames.py     # Frame-extraction self-check script
+└── tests/
+    └── test_extract_frames.py # Seven unit tests (Python unittest)
 ```
 
 ### Install
 
 ```bash
-git clone https://github.com/masonmosen/muse-video-prompt-skill.git
+git clone https://github.com/yc337799/muse-video-prompt-skill.git
 # Drop into your agent's skills directory, e.g.:
 #   Claude Code → ~/.claude/skills/muse-video-prompt-skill/
 ```
